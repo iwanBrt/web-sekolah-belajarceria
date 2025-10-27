@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Ceria SD - Platform Pembelajaran Interaktif Masa Kini</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Menggunakan Lucide Icons via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide-static@latest/dist/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff; /* sky-50, latar belakang cerah */
+            color: #1e293b; /* slate-800 */
+        }
+        .navbar-custom {
+            background-color: rgba(255, 255, 255, 0.8); /* Putih dengan transparansi */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(203, 213, 225, 0.5); /* slate-300 dengan transparansi */
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #fbcfe8 0%, #a5b4fc 50%, #86efac 100%); /* pink-200 to indigo-300 to green-300 */
+        }
+        .feature-card {
+            background-color: #ffffff; /* Putih */
+            border: 1px solid #e2e8f0; /* slate-200 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 1rem; /* Lebih bulat */
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(100, 116, 139, 0.15); /* Bayangan slate yang lebih menonjol */
+        }
+        .btn-primary-custom {
+            background-image: linear-gradient(to right, #ec4899 0%, #8b5cf6 51%, #ec4899 100%); /* pink-500 to violet-500 */
+            background-size: 200% auto;
+            transition: 0.5s;
+            color: white;
+            border-radius: 9999px; /* Pil */
+        }
+        .btn-primary-custom:hover {
+            background-position: right center;
+            box-shadow: 0 6px 15px rgba(139, 92, 246, 0.4);
+        }
+        .btn-secondary-custom {
+            background-color: #10b981; /* emerald-500 */
+            color: white;
+            border-radius: 9999px;
+        }
+        .btn-secondary-custom:hover {
+            background-color: #059669; /* emerald-600 */
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Animasi fade-in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-section {
+            opacity: 0; /* Mulai transparan */
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        .icon-gradient-pink { color: #ec4899; }
+        .icon-gradient-violet { color: #8b5cf6; }
+        .icon-gradient-emerald { color: #10b981; }
+
+        /* Mobile menu icon transition */
+        #mobile-menu-button .icon-open,
+        #mobile-menu-button.expanded .icon-closed {
+            display: block;
+        }
+        #mobile-menu-button .icon-closed,
+        #mobile-menu-button.expanded .icon-open {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav id="navbar" class="navbar-custom fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#beranda" class="flex items-center space-x-2 text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-pink-500"></i>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">BelajarCeria</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="#fitur" class="text-slate-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Fitur Unggulan</a>
+                    <a href="#tentang-kami" class="text-slate-600 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Tentang Kami</a>
+                    <a href="auth.php" class="btn-secondary-custom font-semibold py-2 px-5 text-sm shadow-md hover:scale-105 transition-all duration-300 ease-in-out flex items-center space-x-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Login/Register</span>
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-slate-500 hover:text-purple-600 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-purple-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Buka menu</span>
+                        <i data-lucide="menu" class="w-7 h-7 icon-open"></i>
+                        <i data-lucide="x" class="w-7 h-7 icon-closed"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-slate-200 bg-white">
+                <a href="#fitur" class="text-slate-700 hover:bg-purple-100 hover:text-purple-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Fitur Unggulan</a>
+                <a href="#tentang-kami" class="text-slate-700 hover:bg-purple-100 hover:text-purple-700 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200">Tentang Kami</a>
+                <a href="auth.php" class="mt-2 block w-full text-center btn-secondary-custom font-semibold py-2.5 px-5 shadow-md hover:scale-105 transition-all duration-300 ease-in-out">
+                    Login/Register
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="hero-gradient pt-20 min-h-screen flex items-center justify-center text-slate-800">
+        <div class="text-center px-4 py-16 md:py-24 max-w-4xl mx-auto">
+            <div class="fade-in-section">
+                <!-- Placeholder untuk Ilustrasi Anak Belajar Ceria -->
+                <img src="logo.png" alt="Ilustrasi Anak Belajar Ceria" class="mx-auto mb-8 rounded-full shadow-2xl w-32 h-32 md:w-40 md:h-40 border-4 border-white">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 text-slate-900">
+                    Belajar Jadi <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-emerald-500">Seru & Interaktif!</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-700 mb-10 max-w-2xl mx-auto">
+                    Selamat datang di Belajar Ceria SD! Platform pembelajaran modern berbasis kode unik yang dirancang khusus untuk siswa SD kelas 1-3. Mari jelajahi dunia pengetahuan dengan cara baru yang menyenangkan.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 fade-in-section delay-1">
+                <a href="auth.php" class="btn-primary-custom font-semibold py-3.5 px-10 text-lg shadow-lg transform hover:scale-105 transition-all duration-300 ease-in-out flex items-center space-x-2">
+                    <i data-lucide="rocket" class="w-5 h-5"></i>
+                    <span>Daftar Sekarang</span>
+                </a>
+                <a href="#fitur" class="bg-white text-purple-600 font-semibold py-3.5 px-10 rounded-full text-lg shadow-lg border border-purple-200 hover:bg-purple-50 hover:scale-105 hover:shadow-xl transition-all duration-300 ease-in-out flex items-center space-x-2">
+                    <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
+                    <span>Lihat Fitur</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="py-16 md:py-24 bg-sky-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 fade-in-section">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-4">
+                    Kenapa Memilih <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">Belajar Ceria SD</span>?
+                </h2>
+                <p class="text-lg text-slate-600 max-w-3xl mx-auto">
+                    Kami menghadirkan pengalaman belajar yang belum pernah ada sebelumnya, menggabungkan teknologi dengan metode pembelajaran yang efektif dan menyenangkan untuk anak-anak.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card p-6 sm:p-8 text-center fade-in-section delay-1">
+                    <div class="p-4 inline-block bg-pink-100 rounded-full mb-5">
+                        <i data-lucide="scan-barcode" class="w-10 h-10 icon-gradient-pink"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Akses Materi via Kode Unik</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Guru menyiapkan materi (video, gambar, PDF) dan sistem menghasilkan kode unik. Siswa tinggal masukkan kode untuk langsung belajar! Praktis dan cepat.
+                    </p>
+                </div>
+                <div class="feature-card p-6 sm:p-8 text-center fade-in-section delay-2">
+                     <div class="p-4 inline-block bg-purple-100 rounded-full mb-5">
+                        <i data-lucide="gamepad-2" class="w-10 h-10 icon-gradient-violet"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Pembelajaran Interaktif</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Materi disajikan secara menarik. Sistem progres menjaga semangat belajar siswa, di mana materi baru terbuka setelah yang lama tuntas. Dilengkapi kuis seru!
+                    </p>
+                </div>
+                <div class="feature-card p-6 sm:p-8 text-center fade-in-section delay-3">
+                    <div class="p-4 inline-block bg-emerald-100 rounded-full mb-5">
+                        <i data-lucide="users-2" class="w-10 h-10 icon-gradient-emerald"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-800 mb-3">Dashboard Guru & Siswa</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Guru mudah membuat, mengelola materi, dan memantau progres. Siswa memiliki area belajar personal yang terorganisir dan mudah diakses.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="tentang-kami" class="py-16 md:py-24 bg-gradient-to-br from-purple-50 via-pink-50 to-sky-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-section">
+            <i data-lucide="lightbulb" class="w-16 h-16 text-yellow-500 mx-auto mb-6"></i>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-6">Misi Kami</h2>
+            <p class="text-lg text-slate-700 mb-8 leading-relaxed">
+                Di Belajar Ceria SD, kami percaya bahwa teknologi dapat menjadi jembatan untuk pembelajaran yang lebih efektif, merata, dan menyenangkan bagi setiap anak Indonesia. Kami berdedikasi untuk menciptakan platform yang memberdayakan guru dan menginspirasi siswa untuk meraih potensi terbaik mereka.
+            </p>
+            <p class="text-md text-slate-600">
+                Platform ini adalah langkah awal kami dalam mewujudkan visi pendidikan masa depan yang lebih cerah.
+            </p>
+        </div>
+    </section>
+
+
+    <footer class="bg-slate-800 border-t border-slate-700">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-slate-400 text-sm">
+                &copy; <span id="currentYear"></span> Belajar Ceria SD. Solusi Cerdas untuk Pendidikan Dasar.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Inisialisasi Lucide Icons setelah halaman dimuat
+        lucide.createIcons();
+
+        // Script untuk mobile menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+            mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.classList.toggle('expanded'); // Untuk transisi ikon
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.setAttribute('aria-expanded', 'false');
+                mobileMenuButton.classList.remove('expanded');
+            });
+        });
+        
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Animasi fade-in saat scroll (Intersection Observer)
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observerOptions = {
+            root: null, // relative to document viewport 
+            rootMargin: '0px', // margin around root. Values are similar to css property. Unitless values not allowed
+            threshold: 0.1 // visible amount of item shown in relation to root
+        };
+
+        const observer = new IntersectionObserver((entries, observerInstance) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observerInstance.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            section.style.animationPlayState = 'paused'; // Pastikan animasi dimulai paused
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
